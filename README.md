@@ -2,6 +2,12 @@
 
 Web app in italiano per il gioco dell'impostore: da 3 a 16 giocatori, tutti sullo stesso telefono.
 
+## Gioca subito
+
+**https://edelweiss07.github.io/Impostore/**
+
+È il link da condividere: si apre dal browser del telefono, senza account e senza installare nulla.
+
 ## Come si gioca
 
 1. Inserite i nomi e scegliete impostori, categorie, indizio e tempo.
@@ -16,7 +22,7 @@ Punti: 1 a ogni innocente se vince il gruppo, 2 a ogni impostore se vincono gli 
 
 Aprite `index.html` in un browser: non c'è nulla da installare o compilare.
 
-Per metterlo online con GitHub Pages: Settings → Pages → Deploy from a branch → `main`, cartella `/ (root)`.
+Il sito è pubblicato con GitHub Pages dal branch `main`. Per pubblicare una propria copia: Settings → Pages → Deploy from a branch → `main`, cartella `/ (root)`.
 
 ## Modificare le parole
 
