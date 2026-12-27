@@ -20,7 +20,15 @@ Per metterlo online con GitHub Pages: Settings → Pages → Deploy from a branc
 
 ## Modificare le parole
 
-Le parole sono nell'oggetto `W` dentro `index.html`, divise per categoria e scritte a coppie `parola/parola simile`, separate da virgole. Si possono anche aggiungere parole proprie dall'app, con la categoria "Parole vostre".
+Le parole sono in `parole.js`, divise per categoria, una coppia per riga:
+
+```
+Pizza / Focaccia
+```
+
+Per aggiungere una categoria, copiate un blocco intero e cambiate nome e parole. Il file `parole.js` deve stare nella stessa cartella di `index.html`.
+
+Si possono anche aggiungere parole proprie dall'app, con la categoria "Parole vostre".
 
 ## Dati
 

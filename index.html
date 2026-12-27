@@ -103,20 +103,11 @@ dialog li{margin:8px 0}dialog ol{padding-left:22px}dialog button{background:var(
 <p>Questa manche non assegnerà punti.</p><br>
 <div class="two"><button data-a="close">Continua</button><button data-a="home">Interrompi</button></div>
 </dialog>
+<script src="parole.js"></script>
 <script>
 {
-// Ogni voce è una coppia "parola/parola simile": una delle due viene scelta come segreta.
-const W={
-"Cibo":"Pizza/Focaccia,Lasagne/Cannelloni,Tiramisù/Zuppa inglese,Gelato/Granita,Carbonara/Amatriciana,Hamburger/Hot dog,Arancino/Supplì,Mozzarella/Burrata,Cioccolato/Nutella,Panettone/Pandoro,Risotto/Paella,Cornetto/Bombolone,Patatine fritte/Crocchette,Sushi/Sashimi,Anguria/Melone,Limone/Arancia,Caffè/Tè,Birra/Vino,Miele/Marmellata,Popcorn/Noccioline,Polenta/Purè,Torta/Crostata",
-"Animali":"Cane/Lupo,Gatto/Lince,Leone/Tigre,Cavallo/Zebra,Delfino/Squalo,Pinguino/Foca,Rana/Rospo,Ape/Vespa,Coniglio/Lepre,Coccodrillo/Iguana,Elefante/Ippopotamo,Gallina/Tacchino,Pecora/Capra,Topo/Criceto,Polpo/Medusa,Aquila/Gufo,Farfalla/Libellula,Tartaruga/Lumaca,Scimmia/Gorilla,Giraffa/Cammello,Serpente/Lombrico,Orso/Panda",
-"Luoghi":"Spiaggia/Piscina,Montagna/Collina,Ospedale/Farmacia,Scuola/Università,Cinema/Teatro,Supermercato/Mercato,Aeroporto/Stazione,Palestra/Stadio,Ristorante/Pizzeria,Hotel/Campeggio,Castello/Museo,Biblioteca/Libreria,Bosco/Giungla,Deserto/Savana,Discoteca/Karaoke,Chiesa/Cimitero,Zoo/Circo,Ascensore/Scale,Isola/Nave da crociera,Bar/Gelateria,Prigione/Caserma,Fattoria/Agriturismo",
-"Oggetti":"Ombrello/Impermeabile,Telefono/Tablet,Orologio/Sveglia,Forchetta/Cucchiaio,Divano/Poltrona,Lampada/Candela,Specchio/Finestra,Zaino/Valigia,Penna/Matita,Chiave/Lucchetto,Letto/Amaca,Spazzolino/Pettine,Frigorifero/Congelatore,Occhiali/Binocolo,Forbici/Coltello,Cuscino/Coperta,Martello/Cacciavite,Scopa/Aspirapolvere,Libro/Rivista,Portafoglio/Borsa,Tazza/Bicchiere,Televisore/Proiettore",
-"Lavori":"Medico/Infermiere,Cuoco/Pizzaiolo,Pompiere/Poliziotto,Insegnante/Bidello,Pilota/Astronauta,Attore/Regista,Barbiere/Estetista,Avvocato/Giudice,Muratore/Architetto,Idraulico/Elettricista,Cantante/Ballerino,Contadino/Giardiniere,Cameriere/Barista,Giornalista/Scrittore,Veterinario/Dentista,Tassista/Autista di autobus,Postino/Corriere,Mago/Clown,Bagnino/Pescatore,Sarto/Calzolaio",
-"Sport e tempo libero":"Calcio/Rugby,Tennis/Ping pong,Basket/Pallavolo,Nuoto/Pallanuoto,Sci/Snowboard,Ciclismo/Motociclismo,Boxe/Karate,Golf/Biliardo,Scacchi/Dama,Yoga/Pilates,Pesca/Caccia,Danza classica/Pattinaggio,Bowling/Bocce,Surf/Vela,Arrampicata/Escursionismo,Tombola/Lotteria,Briscola/Scopa,Nascondino/Mosca cieca,Karaoke/Concerto,Puzzle/Cruciverba,Videogioco/Flipper,Maratona/Staffetta",
-"Feste e occasioni":"Natale/Capodanno,Pasqua/Pasquetta,Carnevale/Halloween,Compleanno/Laurea,Matrimonio/Battesimo,San Valentino/Anniversario,Ferragosto/Vacanze estive,Babbo Natale/Befana,Presepe/Albero di Natale,Fuochi d'artificio/Coriandoli,Regalo/Sorpresa,Brindisi/Discorso,Grigliata/Picnic,Addio al celibato/Festa a sorpresa,Uovo di Pasqua/Calza della Befana,Renna/Slitta,Colomba/Panettone,Stella cometa/Ghirlanda",
-"Natura e viaggi":"Sole/Luna,Pioggia/Neve,Vulcano/Terremoto,Mare/Lago,Fiume/Cascata,Arcobaleno/Tramonto,Aereo/Elicottero,Treno/Metropolitana,Automobile/Camion,Bicicletta/Monopattino,Barca/Canoa,Rosa/Tulipano,Quercia/Pino,Fulmine/Tuono,Tenda/Camper,Passaporto/Carta d'identità,Mappa/Bussola,Nuvola/Nebbia,Stella/Pianeta,Cactus/Palma",
-"Fantasia":"Vampiro/Zombie,Drago/Dinosauro,Strega/Fata,Fantasma/Mummia,Sirena/Unicorno,Pirata/Corsaro,Re/Imperatore,Principessa/Regina,Robot/Alieno,Cavaliere/Samurai,Supereroe/Ninja,Gigante/Ciclope,Folletto/Gnomo,Lupo mannaro/Orco,Macchina del tempo/Teletrasporto,Bacchetta magica/Pozione,Tappeto volante/Mongolfiera,Tesoro/Lampada magica"
-};
+// Le parole sono in parole.js
+const W=typeof PAROLE==="undefined"?{}:PAROLE;
 const OWN="Parole vostre",MIN=3,MAX=16,KEY="impostore-v1";
 const COL=["#2f7de1","#22a06b","#f39a1f","#e0559b","#8a5a3c","#13a5b5","#c9334a","#6b7a1f","#b07be0","#5c6670","#e8b400","#3f51a3","#ef7f66","#1c7c54","#9c2f7f","#4b9fd6"];
 const $=i=>document.getElementById(i),app=$("app"),rnd=n=>Math.floor(Math.random()*n);
@@ -132,8 +123,8 @@ const name=p=>p.n.trim()||"Giocatore "+(S.ps.indexOf(p)+1);
 const P=id=>S.ps.find(p=>p.id===id);
 const maxImp=()=>Math.max(1,Math.floor((S.ps.length-1)/2));
 const isImp=id=>S.g.imp.includes(id);
-const ownPairs=()=>S.own.split("\n").map(l=>l.split("/").map(x=>x.trim()).filter(Boolean)).filter(a=>a.length).map(a=>a.slice(0,2));
-const pairs=c=>c===OWN?ownPairs():W[c].split(",").map(x=>x.split("/"));
+const parse=t=>t.split("\n").map(l=>l.split("/").map(x=>x.trim()).filter(Boolean)).filter(a=>a.length).map(a=>a.slice(0,2));
+const pairs=c=>parse(c===OWN?S.own:W[c]||"");
 
 function start(){
   const ns=S.ps.map(p=>name(p).toLowerCase());
@@ -259,7 +250,7 @@ document.addEventListener("input",e=>{const t=e.target;if(t.dataset.id)P(+t.data
 document.addEventListener("keydown",e=>{if(e.key!=="Enter"||!e.target.dataset?.id)return;e.preventDefault();const l=[...document.querySelectorAll("#names input")],n=l[l.indexOf(e.target)+1];n?n.focus():A.add()});
 
 let old=null;try{old=JSON.parse(localStorage.getItem(KEY))}catch{}
-const boot=d=>{const s=d?.ps?d:old;if(s?.ps?.length>=MIN&&V[s.v])S={...fresh(),...s};draw()};
+const boot=d=>{const s=d?.ps?d:old;if(s?.ps?.length>=MIN&&V[s.v])S={...fresh(),...s};S.cats=S.cats.filter(c=>c===OWN||c in W);if(!Object.keys(W).length)err="Non riesco a leggere parole.js: controlla il file.";draw()};
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>S);
 hot?.ready?hot.ready(boot):boot(hot?.data);
