@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Gioco dell'impostore</title>
+<meta name="claude:search" content="Gioco di società in italiano da fare in gruppo con un solo telefono che passa di mano in mano. Ogni giocatore scopre in segreto la parola, tranne l'impostore; poi si parla, si vota e si scopre chi mentiva. Ha categorie, parole personalizzate, timer e classifica. Aspetto rosso pomodoro con personaggi buffi mascherati. Simile a Undercover, Spyfall, impostor word game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--red:#ff6148;--deep:#3b0713;--wine:#7a1226;--sun:#ffe04a;--paper:#fff;--soft:#ffe3dc}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--red);color:var(--deep);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Lilita One",Rubik,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,9vw,52px)}h2{font-size:24px}p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:48px;border:0;border-radius:14px;padding:10px 18px;background:var(--paper);font-weight:700;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.45;cursor:default}
+button.go{background:var(--deep);color:var(--sun);font:400 22px/1.1 "Lilita One",Rubik,sans-serif;min-height:60px;width:100%}
+button.txt{background:none;text-decoration:underline;text-underline-offset:3px;font-weight:500}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px}h1:focus{outline:0}
+svg.p{display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#hero{background:var(--sun);padding:20px 0 0;text-align:center;overflow:hidden}
+#hero p{max-width:34ch;padding:0 16px;margin:8px auto 14px}
+#crowd{display:block;width:100%;max-width:760px;margin:auto;height:clamp(150px,30vw,230px)}
+</style>
+<header id="hero">
+<h1>Chi è l'impostore?</h1>
+<p>Un telefono solo, da passare di mano in mano. Tutti sanno la parola, tranne uno.</p>
+<svg id="crowd" viewBox="0 0 600 180" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Un gruppo di personaggi, uno porta una maschera e guarda di lato"></svg>
+</header>
+<style>
+main{padding:22px max(16px,4vw) 28px;max-width:1000px;margin:auto}
+.cols{display:grid;gap:26px 40px}@media(min-width:820px){.cols{grid-template-columns:1fr 1fr}}
+section{display:grid;gap:12px;align-content:start}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#names{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#names li{display:grid;grid-template-columns:44px 1fr 48px;gap:8px;align-items:center;background:var(--paper);border-radius:14px;padding:4px 4px 0 8px}
+#names svg{align-self:end}
+input,textarea{width:100%;border:0;background:none;border-radius:10px;min-height:48px;padding:8px;font-weight:500}
+textarea{background:var(--paper);border-radius:14px;padding:12px;min-height:110px;resize:vertical;font-weight:400}
+::placeholder{color:#8a5a60;opacity:1}
+.x{background:none;padding:0;font-size:24px;font-weight:400}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{flex:1 1 auto;padding:10px 14px}
+.seg [aria-pressed=true]{background:var(--deep);color:#fff}
+.step{display:flex;align-items:center;gap:8px}.step b{font:400 30px "Lilita One",sans-serif;width:36px;text-align:center}.step button{width:48px;padding:0;font-size:24px}
+.bar{position:sticky;bottom:0;background:var(--red);padding:12px 0;margin-top:20px;text-align:center}
+.err{font-weight:700;padding-bottom:8px}.err:empty{display:none}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+
+.play{min-height:100%;max-width:520px;display:flex;flex-direction:column;gap:16px;text-align:center;padding-top:10px}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:500}
+.top button{padding-inline:4px}
+.fill{flex:1;display:grid;gap:14px;align-content:center;justify-items:center}
+.who{width:min(38vw,150px)}
+#card{position:relative;overflow:hidden;width:100%;height:clamp(250px,44vh,360px);border-radius:26px;padding:0;background:var(--paper);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-weight:500}
+#in{position:absolute;inset:0;padding:20px;display:grid;gap:12px;align-content:center;justify-items:center}
+#in .big{font-size:clamp(32px,10vw,46px)}#in .long{font-size:clamp(25px,7.5vw,36px)}
+.role{background:var(--sun);border-radius:12px;padding:6px 16px;font-weight:700;font-size:18px}
+#lid{position:absolute;inset:0;background:var(--deep);color:#fff;display:grid;align-content:center;justify-items:center;gap:14px;padding:20px;transition:transform .18s ease-out;border-radius:26px}
+#lid svg{width:140px}#lid .big{font-size:26px;color:var(--sun)}
+#card.open #lid{transform:translateY(-104%)}
+#clock{font-size:clamp(76px,25vw,128px);font-variant-numeric:tabular-nums}
+.over #clock{font-size:clamp(44px,13vw,64px)}
+.note{background:var(--soft);border-radius:16px;padding:12px 16px;width:100%}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;width:100%}
+.pick button{padding:10px 6px 0;display:flex;flex-direction:column;justify-content:space-between;gap:6px;overflow:hidden;line-height:1.2;overflow-wrap:anywhere}
+.pick button svg{width:72px;margin:auto auto 0}
+.pick [aria-pressed=true]{background:var(--sun);box-shadow:inset 0 0 0 4px var(--deep)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.word{background:var(--sun);border-radius:20px;padding:16px;width:100%}.word .big{font-size:36px;overflow-wrap:anywhere}
+.team{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}.team div{width:104px;font-weight:700;overflow-wrap:anywhere;line-height:1.2}
+.rank{list-style:none;margin:0;padding:6px 16px;background:var(--paper);border-radius:18px;width:100%;text-align:left}
+.rank li{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;padding:6px 0;font-weight:500}
+.rank li+li{border-top:1px solid var(--soft)}.rank b{font-size:20px}
+.win{background:var(--sun)}.lose{background:var(--wine);color:#fff}.lose .note,.lose .rank,.lose .word{color:var(--deep)}.lose :focus-visible{outline-color:var(--sun)}
+dialog{border:0;border-radius:22px;padding:24px;max-width:min(460px,calc(100vw - 32px));background:var(--paper);color:var(--deep)}
+dialog::backdrop{background:#3b0713cc}
+dialog li{margin:8px 0}dialog ol{padding-left:22px}dialog button{background:var(--soft)}
+</style>
+<main id="app"></main>
+<dialog id="rules" aria-labelledby="rt">
+<h2 id="rt">Come si gioca</h2>
+<ol>
+<li>A turno, ognuno prende il telefono e tiene premuta la carta per vedere la sua parola.</li>
+<li>Chi inizia dice una sola parola collegata a quella segreta. Poi si prosegue in cerchio, per uno o più giri.</li>
+<li>L'impostore non conosce la parola: ascolta e finge di saperla.</li>
+<li>Si discute, poi al tre tutti indicano un sospetto. Il più indicato viene eliminato.</li>
+<li>Se era innocente si continua. Gli impostori vincono quando restano in numero pari agli innocenti.</li>
+<li>L'ultimo impostore smascherato può ancora vincere indovinando la parola.</li>
+</ol>
+<p>Punti: 1 a ogni innocente oppure 2 a ogni impostore.</p><br>
+<button data-a="close">Ho capito</button>
+</dialog>
+<dialog id="quit" aria-labelledby="qt">
+<h2 id="qt">Interrompere la partita?</h2><br>
+<p>Questa manche non assegnerà punti.</p><br>
+<div class="two"><button data-a="close">Continua</button><button data-a="home">Interrompi</button></div>
+</dialog>
+<script>
+{
+// Ogni voce è una coppia "parola/parola simile": una delle due viene scelta come segreta.
+const W={
+"Cibo":"Pizza/Focaccia,Lasagne/Cannelloni,Tiramisù/Zuppa inglese,Gelato/Granita,Carbonara/Amatriciana,Hamburger/Hot dog,Arancino/Supplì,Mozzarella/Burrata,Cioccolato/Nutella,Panettone/Pandoro,Risotto/Paella,Cornetto/Bombolone,Patatine fritte/Crocchette,Sushi/Sashimi,Anguria/Melone,Limone/Arancia,Caffè/Tè,Birra/Vino,Miele/Marmellata,Popcorn/Noccioline,Polenta/Purè,Torta/Crostata",
+"Animali":"Cane/Lupo,Gatto/Lince,Leone/Tigre,Cavallo/Zebra,Delfino/Squalo,Pinguino/Foca,Rana/Rospo,Ape/Vespa,Coniglio/Lepre,Coccodrillo/Iguana,Elefante/Ippopotamo,Gallina/Tacchino,Pecora/Capra,Topo/Criceto,Polpo/Medusa,Aquila/Gufo,Farfalla/Libellula,Tartaruga/Lumaca,Scimmia/Gorilla,Giraffa/Cammello,Serpente/Lombrico,Orso/Panda",
+"Luoghi":"Spiaggia/Piscina,Montagna/Collina,Ospedale/Farmacia,Scuola/Università,Cinema/Teatro,Supermercato/Mercato,Aeroporto/Stazione,Palestra/Stadio,Ristorante/Pizzeria,Hotel/Campeggio,Castello/Museo,Biblioteca/Libreria,Bosco/Giungla,Deserto/Savana,Discoteca/Karaoke,Chiesa/Cimitero,Zoo/Circo,Ascensore/Scale,Isola/Nave da crociera,Bar/Gelateria,Prigione/Caserma,Fattoria/Agriturismo",
+"Oggetti":"Ombrello/Impermeabile,Telefono/Tablet,Orologio/Sveglia,Forchetta/Cucchiaio,Divano/Poltrona,Lampada/Candela,Specchio/Finestra,Zaino/Valigia,Penna/Matita,Chiave/Lucchetto,Letto/Amaca,Spazzolino/Pettine,Frigorifero/Congelatore,Occhiali/Binocolo,Forbici/Coltello,Cuscino/Coperta,Martello/Cacciavite,Scopa/Aspirapolvere,Libro/Rivista,Portafoglio/Borsa,Tazza/Bicchiere,Televisore/Proiettore",
+"Lavori":"Medico/Infermiere,Cuoco/Pizzaiolo,Pompiere/Poliziotto,Insegnante/Bidello,Pilota/Astronauta,Attore/Regista,Barbiere/Estetista,Avvocato/Giudice,Muratore/Architetto,Idraulico/Elettricista,Cantante/Ballerino,Contadino/Giardiniere,Cameriere/Barista,Giornalista/Scrittore,Veterinario/Dentista,Tassista/Autista di autobus,Postino/Corriere,Mago/Clown,Bagnino/Pescatore,Sarto/Calzolaio",
+"Sport e tempo libero":"Calcio/Rugby,Tennis/Ping pong,Basket/Pallavolo,Nuoto/Pallanuoto,Sci/Snowboard,Ciclismo/Motociclismo,Boxe/Karate,Golf/Biliardo,Scacchi/Dama,Yoga/Pilates,Pesca/Caccia,Danza classica/Pattinaggio,Bowling/Bocce,Surf/Vela,Arrampicata/Escursionismo,Tombola/Lotteria,Briscola/Scopa,Nascondino/Mosca cieca,Karaoke/Concerto,Puzzle/Cruciverba,Videogioco/Flipper,Maratona/Staffetta",
+"Feste e occasioni":"Natale/Capodanno,Pasqua/Pasquetta,Carnevale/Halloween,Compleanno/Laurea,Matrimonio/Battesimo,San Valentino/Anniversario,Ferragosto/Vacanze estive,Babbo Natale/Befana,Presepe/Albero di Natale,Fuochi d'artificio/Coriandoli,Regalo/Sorpresa,Brindisi/Discorso,Grigliata/Picnic,Addio al celibato/Festa a sorpresa,Uovo di Pasqua/Calza della Befana,Renna/Slitta,Colomba/Panettone,Stella cometa/Ghirlanda",
+"Natura e viaggi":"Sole/Luna,Pioggia/Neve,Vulcano/Terremoto,Mare/Lago,Fiume/Cascata,Arcobaleno/Tramonto,Aereo/Elicottero,Treno/Metropolitana,Automobile/Camion,Bicicletta/Monopattino,Barca/Canoa,Rosa/Tulipano,Quercia/Pino,Fulmine/Tuono,Tenda/Camper,Passaporto/Carta d'identità,Mappa/Bussola,Nuvola/Nebbia,Stella/Pianeta,Cactus/Palma",
+"Fantasia":"Vampiro/Zombie,Drago/Dinosauro,Strega/Fata,Fantasma/Mummia,Sirena/Unicorno,Pirata/Corsaro,Re/Imperatore,Principessa/Regina,Robot/Alieno,Cavaliere/Samurai,Supereroe/Ninja,Gigante/Ciclope,Folletto/Gnomo,Lupo mannaro/Orco,Macchina del tempo/Teletrasporto,Bacchetta magica/Pozione,Tappeto volante/Mongolfiera,Tesoro/Lampada magica"
+};
+const OWN="Parole vostre",MIN=3,MAX=16,KEY="impostore-v1";
+const COL=["#2f7de1","#22a06b","#f39a1f","#e0559b","#8a5a3c","#13a5b5","#c9334a","#6b7a1f","#b07be0","#5c6670","#e8b400","#3f51a3","#ef7f66","#1c7c54","#9c2f7f","#4b9fd6"];
+const $=i=>document.getElementById(i),app=$("app"),rnd=n=>Math.floor(Math.random()*n);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
+const shape=(c,mask,k=0)=>`<path d="M8 100V46C8 18 24 4 45 4s37 14 37 42v54z" fill="${c}"/><path d="M66 11c11 7 16 19 16 35v54H67z" fill="#000" opacity=".16"/><path d="M19 36c2-11 8-18 17-21" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".5"/>${mask?'<path d="M7 37q38-10 76 0v14q-16 14-31 3-7-4-14 0-15 11-31-3z" fill="#240309"/>':''}<ellipse cx="31" cy="46" rx="9" ry="${mask?6:10}" fill="#fff"/><ellipse cx="59" cy="46" rx="9" ry="${mask?6:10}" fill="#fff"/><circle cx="${mask?36:31+k}" cy="47" r="4.5" fill="#240309"/><circle cx="${mask?64:59+k}" cy="47" r="4.5" fill="#240309"/><path d="${mask?"M36 71q12 5 21-5":k%2?"M35 68q10 11 20 0":"M37 71h16"}" stroke="#240309" stroke-width="4" stroke-linecap="round" fill="none"/>`;
+const face=(p,mask)=>`<svg class="p" viewBox="0 0 90 100" aria-hidden="true">${shape(COL[p.c%COL.length],mask,p.c%5-2)}</svg>`;
+$("crowd").innerHTML=[[-20,1,1.15],[92,3,1.3],[330,0,1.35],[440,5,1.15],[530,1,1.3]].map(([x,c,s],i)=>`<g transform="translate(${x} ${182-100*s}) scale(${s})">${shape(COL[c],0,i<2?2:-2)}</g>`).join("")+`<g transform="translate(204 20) scale(1.62)">${shape(COL[6],1)}</g>`;
+
+const fresh=()=>({v:"home",ps:[0,1,2,3].map(i=>({id:i,c:i,n:"",s:0})),next:4,imp:1,hint:"cat",min:5,cats:Object.keys(W),own:"",used:[],g:null});
+let S=fresh(),tick=0,seen=false,sel=null,ac=null,lock=null,err="";
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const name=p=>p.n.trim()||"Giocatore "+(S.ps.indexOf(p)+1);
+const P=id=>S.ps.find(p=>p.id===id);
+const maxImp=()=>Math.max(1,Math.floor((S.ps.length-1)/2));
+const isImp=id=>S.g.imp.includes(id);
+const ownPairs=()=>S.own.split("\n").map(l=>l.split("/").map(x=>x.trim()).filter(Boolean)).filter(a=>a.length).map(a=>a.slice(0,2));
+const pairs=c=>c===OWN?ownPairs():W[c].split(",").map(x=>x.split("/"));
+
+function start(){
+  const ns=S.ps.map(p=>name(p).toLowerCase());
+  err="";
+  if(new Set(ns).size<ns.length)err="Due giocatori hanno lo stesso nome: cambiane uno.";
+  let pool=S.cats.flatMap(c=>pairs(c).map(p=>({c,p})));
+  if(!err&&!pool.length)err="Scegli almeno una categoria con delle parole.";
+  if(!err&&S.hint==="sim"){pool=pool.filter(x=>x.p[1]);if(!pool.length)err="Per la parola simile scrivi le vostre parole così: mare / lago."}
+  if(err)return draw();
+  let free=pool.filter(x=>!S.used.includes(x.p[0]));
+  if(!free.length){const all=pool.map(x=>x.p[0]);S.used=S.used.filter(w=>!all.includes(w));free=pool}
+  const {c,p}=free[rnd(free.length)],k=p[1]?rnd(2):0;
+  S.used.push(p[0]);
+  const ids=S.ps.map(x=>x.id),bag=[...ids],imp=[];
+  while(imp.length<Math.min(S.imp,maxImp()))imp.push(bag.splice(rnd(bag.length),1)[0]);
+  S.g={c,w:p[k],sim:p[1-k]||"",hint:S.hint,imp,out:[],i:0,first:ids[rnd(ids.length)],left:S.min*60,end:0,last:null,win:""};
+  go("pass");
+}
+function go(v){clearInterval(tick);S.v=v;seen=false;sel=null;save();draw();scrollTo(0,0);app.querySelector("h1")?.focus({preventScroll:true})}
+function talk(){const g=S.g;const alive=S.ps.filter(p=>!g.out.includes(p.id));if(g.out.includes(g.first))g.first=alive[rnd(alive.length)].id;
+  g.end=S.min&&g.left?Date.now()+g.left*1000:0;go("talk")}
+function finish(w){const g=S.g;if(g.win)return;g.win=w;S.ps.forEach(p=>{if(isImp(p.id)){if(w==="imp")p.s+=2}else if(w==="inn")p.s++});go("end")}
+function afterOut(){const g=S.g,li=g.imp.filter(i=>!g.out.includes(i)).length,ln=S.ps.length-g.out.length-li;return !li?"guess":li>=ln?"imp":"on"}
+function beep(){try{navigator.vibrate?.([200,100,200])}catch{}
+  if(ac)[0,.25,.5].forEach(t=>{const o=ac.createOscillator(),v=ac.createGain();o.frequency.value=700;v.gain.value=.15;o.connect(v).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.15)})}
+
+const press=(on,a,v,t)=>`<button data-a="${a}" data-v="${esc(v)}" aria-pressed="${on}">${esc(t)}</button>`;
+const top=t=>`<div class="top"><span>${t}</span><button class="txt" data-a="quit">Interrompi</button></div>`;
+const team=ids=>`<div class="team">${ids.map(i=>`<div>${face(P(i),1)}${esc(name(P(i)))}</div>`).join("")}</div>`;
+const rank=()=>`<ol class="rank">${[...S.ps].sort((a,b)=>b.s-a.s).map(p=>`<li>${face(p)}<span>${esc(name(p))}</span><b>${p.s}</b></li>`).join("")}</ol>`;
+const alive=()=>S.ps.filter(p=>!S.g.out.includes(p.id));
+
+const V={
+home(){S.imp=Math.min(S.imp,maxImp());return`<div class="cols"><section>
+<div class="head"><h2>Giocatori: ${S.ps.length}</h2><button class="txt" data-a="rules">Come si gioca</button></div>
+<ul id="names">${S.ps.map((p,i)=>`<li>${face(p)}<input id="n${p.id}" data-id="${p.id}" value="${esc(p.n)}" maxlength="16" placeholder="Giocatore ${i+1}" aria-label="Nome del giocatore ${i+1}" autocomplete="off" enterkeyhint="next"><button class="x" data-a="del" data-v="${p.id}" aria-label="Togli ${esc(name(p))}" ${S.ps.length<=MIN?"disabled":""}>×</button></li>`).join("")}</ul>
+<button data-a="add" ${S.ps.length>=MAX?"disabled":""}>Aggiungi giocatore</button>
+${S.ps.some(p=>p.s)?`<div class="head"><h2>Classifica</h2><button class="txt" data-a="zero">Azzera punti</button></div>${rank()}`:""}
+</section><section>
+<div class="head"><h2>Impostori</h2><div class="step"><button data-a="imp" data-v="-1" aria-label="Un impostore in meno" ${S.imp<2?"disabled":""}>−</button><b>${S.imp}</b><button data-a="imp" data-v="1" aria-label="Un impostore in più" ${S.imp>=maxImp()?"disabled":""}>+</button></div></div>
+<h2>Cosa vede l'impostore</h2>
+<div class="seg">${[["no","Niente"],["cat","La categoria"],["sim","Una parola simile"]].map(([v,t])=>press(S.hint===v,"hint",v,t)).join("")}</div>
+<p>${{no:"Sa di essere l'impostore, ma non ha indizi.",cat:"Sa di essere l'impostore e conosce la categoria.",sim:"Sa di essere l'impostore e riceve una parola simile a quella vera."}[S.hint]}</p>
+<h2>Tempo per discutere</h2>
+<div class="seg">${[[0,"Senza"],[3,"3 min"],[5,"5 min"],[8,"8 min"]].map(([v,t])=>press(S.min===v,"min",v,t)).join("")}</div>
+<h2>Categorie</h2>
+<div class="seg">${Object.keys(W).map(c=>press(S.cats.includes(c),"cat",c,c)).join("")}${press(S.cats.includes(OWN),"cat",OWN,OWN)}</div>
+<div ${S.cats.includes(OWN)?"":"hidden"}><label for="own">Una parola per riga. Per aggiungere una parola simile: mare / lago</label><textarea id="own">${esc(S.own)}</textarea></div>
+</section></div><div class="bar"><div class="err" role="alert">${esc(err)}</div><button class="go" data-a="start">Inizia la partita</button></div>`},
+
+pass(){const p=S.ps[S.g.i],last=S.g.i===S.ps.length-1;return`${top(`${S.g.i+1} di ${S.ps.length}`)}<div class="fill"><div class="who" style="width:88px">${face(p)}</div><h1 tabindex="-1">Tocca a ${esc(name(p))}</h1><p>Prendi il telefono e assicurati che nessuno guardi.</p>
+<button id="card" aria-label="Tieni premuto per vedere la tua parola"><span id="in" aria-live="polite"></span><span id="lid">${face({c:6},1)}<span class="big">Tieni premuto</span><span>Lascia per coprire</span></span></button></div>
+<button class="go" id="nx" data-a="next" ${seen?"":"disabled"}>${last?"Ho visto, si comincia":"Ho visto, passo il telefono"}</button>`},
+
+talk(){const g=S.g,n=g.imp.filter(i=>!g.out.includes(i)).length;return`${top(g.out.length?`Restano in ${alive().length}`:"Discussione")}<div class="fill" id="tk"><h1 tabindex="-1">Inizia ${esc(name(P(g.first)))}</h1><div class="who">${face(P(g.first))}</div>
+<p>Una parola a testa, in cerchio. ${n>1?`Ci sono ${n} impostori tra voi.`:"C'è un impostore tra voi."}</p>
+${S.min?`<div id="clock" class="big" role="timer"></div><div class="two"><button data-a="pause" id="pz"></button><button data-a="more">Un minuto in più</button></div>`:""}</div>
+<button class="go" data-a="vote">Votiamo</button>`},
+
+vote(){return`${top("Votazione")}<div class="fill"><h1 tabindex="-1">Chi è l'impostore?</h1><p>Al tre, indicate tutti un sospetto. Toccate qui il più votato.</p><div class="pick">${alive().map(p=>`<button data-a="sel" data-v="${p.id}" aria-pressed="${sel===p.id}">${esc(name(p))}${face(p)}</button>`).join("")}</div></div>
+<button class="go" data-a="out" ${sel===null?"disabled":""}>${sel===null?"Scegliete un giocatore":"Elimina "+esc(name(P(sel)))}</button><button class="txt" data-a="talk">Pareggio, un altro giro</button>`},
+
+out(){const g=S.g,p=P(g.last),bad=isImp(p.id),r=afterOut();return`${top("Verdetto")}<div class="fill"><div class="who">${face(p,bad)}</div><h1 tabindex="-1">${esc(name(p))} ${bad?"era un impostore":"era innocente"}</h1>
+<p class="note">${r==="guess"?`Ultima possibilità: ${esc(name(p))} può dire ad alta voce qual è la parola segreta. Se indovina, vincono gli impostori.`:r==="imp"?"Gli impostori sono ormai tanti quanti gli innocenti.":bad?"Ma non è finita: c'è ancora un impostore in gioco.":"L'impostore è ancora tra voi. Si riparte con un altro giro."}</p></div>
+<button class="go" data-a="${r==="guess"?"guess":r==="imp"?"lost":"talk"}">${r==="guess"?"Ha risposto, mostra la parola":r==="imp"?"Vedi il risultato":"Altro giro"}</button>`},
+
+guess(){return`${top("Ultima possibilità")}<div class="fill"><h1 tabindex="-1">Ha indovinato?</h1><div class="word"><p>La parola era</p><div class="big">${esc(S.g.w)}</div></div></div><div class="two"><button class="go" data-a="win" data-v="imp">Sì</button><button class="go" data-a="win" data-v="inn">No</button></div>`},
+
+end(){const g=S.g,i=g.win==="imp",one=g.imp.length<2;return`<div class="fill" style="padding-top:16px"><h1 tabindex="-1">${i?(one?"Vince l'impostore":"Vincono gli impostori"):"Vincono gli innocenti"}</h1>${team(g.imp)}
+<div class="word" style="background:#fff"><p>La parola era</p><div class="big">${esc(g.w)}</div>${g.hint==="sim"?`<p>L'impostore aveva: ${esc(g.sim)}</p>`:""}</div><h2>Classifica</h2>${rank()}</div>
+<button class="go" data-a="start">Un'altra partita</button><button class="txt" data-a="home">Cambia giocatori o categorie</button>`}
+};
+
+function draw(){
+  if(S.v!=="home"&&!S.g)S.v="home";
+  $("hero").hidden=S.v!=="home";
+  app.className=S.v==="home"?"":"play";
+  document.body.className=S.v==="end"?(S.g.win==="imp"?"lose":"win"):S.v==="out"?(isImp(S.g.last)?"win":"lose"):"";
+  app.innerHTML=V[S.v]();
+  if(S.v==="pass")bindCard();
+  clearInterval(tick);
+  if(S.v==="talk"&&S.min){clock();tick=setInterval(clock,250)}
+}
+function clock(){const g=S.g,run=g.end>0;if(run)g.left=Math.max(0,Math.ceil((g.end-Date.now())/1000));
+  const t=g.left,c=$("clock");if(!c)return;
+  c.textContent=t?Math.floor(t/60)+":"+String(t%60).padStart(2,"0"):"Tempo scaduto";
+  $("tk").classList.toggle("over",!t);$("pz").textContent=run?"Pausa":"Riprendi";$("pz").disabled=!t;
+  if(run&&!t){g.end=0;save();beep();clock()}}
+function bindCard(){
+  const b=$("card"),show=()=>{
+    const g=S.g,im=isImp(S.ps[g.i].id),plain=im&&g.hint!=="sim",w=im?g.sim:g.w;
+    $("in").innerHTML=`<span class="${plain?"big":"role"}">${im?"Sei l'impostore":"Sei innocente"}</span>${plain?"<span>Non conosci la parola: fai finta di niente</span>":`<span>La tua parola è</span><span class="big ${w.length>11?"long":""}">${esc(w)}</span>`}${g.hint==="cat"?`<span>Categoria: ${esc(g.c)}</span>`:plain?"<span>Ascolta bene gli altri</span>":""}`;
+    b.classList.add("open");seen=true;$("nx").disabled=false},
+  hide=()=>{b.classList.remove("open");$("in").textContent=""};
+  b.onpointerdown=e=>{try{b.setPointerCapture(e.pointerId)}catch{}show()};
+  b.onpointerup=b.onpointercancel=b.onlostpointercapture=b.onblur=hide;
+  b.oncontextmenu=e=>e.preventDefault();
+  b.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();if(!e.repeat)show()}};b.onkeyup=hide;
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)$("card")?.onblur();else if(S.v!=="home")awake()});
+async function awake(){try{lock=await navigator.wakeLock?.request("screen")}catch{}}
+
+const A={
+  add(){if(S.ps.length>=MAX)return;const u=S.ps.map(p=>p.c),c=COL.findIndex((_,i)=>!u.includes(i)),id=S.next++;S.ps.push({id,c:Math.max(0,c),n:"",s:0});draw();$("n"+id).focus()},
+  del(v){if(S.ps.length>MIN)S.ps=S.ps.filter(p=>p.id!==+v);draw()},
+  zero(){S.ps.forEach(p=>p.s=0);draw()},
+  imp(v){S.imp=Math.min(maxImp(),Math.max(1,S.imp+ +v));draw()},
+  hint(v){S.hint=v;draw()},min(v){S.min=+v;draw()},
+  cat(v){S.cats=S.cats.includes(v)?S.cats.filter(c=>c!==v):[...S.cats,v];draw()},
+  rules(){$("rules").showModal()},quit(){$("quit").showModal()},close(){$("rules").close();$("quit").close()},
+  home(){$("quit").close();S.g=null;err="";go("home")},
+  start(){try{ac??=new AudioContext();ac.resume()}catch{}awake();start()},
+  next(){if(!seen)return;if(++S.g.i>=S.ps.length){S.g.i=0;talk()}else go("pass")},
+  pause(){const g=S.g;g.end=g.end?0:Date.now()+g.left*1000;clock()},
+  more(){const g=S.g,on=g.end>0||!g.left;g.left+=60;g.end=on?Date.now()+g.left*1000:0;clock()},
+  vote(){const g=S.g;if(g.end)g.left=Math.max(0,Math.ceil((g.end-Date.now())/1000));g.end=0;go("vote")},talk,sel(v){sel=+v;draw()},
+  out(){if(sel===null)return;S.g.last=sel;S.g.out.push(sel);go("out")},
+  guess(){go("guess")},lost(){finish("imp")},win(v){finish(v)}
+};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;const{a,v}=b.dataset;A[a](v);save();
+  if(!b.isConnected&&["imp","hint","min","cat","sel"].includes(a))[...document.querySelectorAll(`[data-a="${a}"]`)].find(x=>x.dataset.v===v)?.focus({preventScroll:true})});
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset.id)P(+t.dataset.id).n=t.value;if(t.id==="own")S.own=t.value;save()});
+document.addEventListener("keydown",e=>{if(e.key!=="Enter"||!e.target.dataset?.id)return;e.preventDefault();const l=[...document.querySelectorAll("#names input")],n=l[l.indexOf(e.target)+1];n?n.focus():A.add()});
+
+let old=null;try{old=JSON.parse(localStorage.getItem(KEY))}catch{}
+const boot=d=>{const s=d?.ps?d:old;if(s?.ps?.length>=MIN&&V[s.v])S={...fresh(),...s};draw()};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>

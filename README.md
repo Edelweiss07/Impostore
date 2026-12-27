@@ -1,0 +1,27 @@
+# Impostore
+
+Web app in italiano per il gioco dell'impostore: da 3 a 16 giocatori, tutti sullo stesso telefono.
+
+## Come si gioca
+
+1. Inserite i nomi e scegliete impostori, categorie, indizio e tempo.
+2. Passatevi il telefono: ognuno tiene premuta la carta per vedere il suo ruolo e la sua parola.
+3. A turno dite una parola collegata a quella segreta. L'impostore non la conosce e deve bluffare.
+4. Votate un sospetto. Se era innocente si continua, e il timer riprende da dove si era fermato.
+5. Gli impostori vincono quando sono tanti quanti gli innocenti. L'ultimo impostore scoperto può ancora vincere indovinando la parola.
+
+Punti: 1 a ogni innocente se vince il gruppo, 2 a ogni impostore se vincono gli impostori.
+
+## Avvio
+
+Aprite `index.html` in un browser: non c'è nulla da installare o compilare.
+
+Per metterlo online con GitHub Pages: Settings → Pages → Deploy from a branch → `main`, cartella `/ (root)`.
+
+## Modificare le parole
+
+Le parole sono nell'oggetto `W` dentro `index.html`, divise per categoria e scritte a coppie `parola/parola simile`, separate da virgole. Si possono anche aggiungere parole proprie dall'app, con la categoria "Parole vostre".
+
+## Dati
+
+Nomi, punti e partita in corso restano nel browser (`localStorage`). L'unica risorsa esterna sono i caratteri di Google Fonts.
